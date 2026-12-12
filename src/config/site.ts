@@ -16,7 +16,8 @@
  * the SEO templates always carry a location, exactly as the phone number and
  * social links already do; the env var still overrides it.
  */
-const DEFAULT_SERVICE_AREAS = "Malappuram, Kozhikode, Thrissur";
+const DEFAULT_SERVICE_AREAS =
+  "Malappuram, Kozhikode, Thrissur, Ernakulam, Alappuzha, Kottayam, Idukki";
 
 const rawServiceAreas =
   process.env.NEXT_PUBLIC_SERVICE_AREAS ?? DEFAULT_SERVICE_AREAS;

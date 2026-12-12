@@ -60,16 +60,18 @@ export const navLinks: NavLink[] = [
 
 /* ---------- Hero ---------- */
 export const hero = {
-  // The eyebrow sits directly above the h1 and is the first text on the page,
-  // so it carries the service + location keywords that local searches use.
+  // The badge sits directly above the h1 and is the first text on the page,
+  // so it carries the service + every location that local searches use. The
+  // label and the city list render on separate lines inside the badge.
   eyebrow: siteConfig.serviceAreas.length
-    ? `NRI Parent Care · ${serviceAreasPhrase()}`
+    ? "NRI Parent Care"
     : "NRI Parent Care & Elder Support",
+  eyebrowAreas: siteConfig.serviceAreas,
   titleLines: ["Trusted care and support for your parents."],
   /** Rendered as the closing headline line in gold. */
   titleAccent: "Peace of mind for you.",
   description: siteConfig.serviceAreas.length
-    ? `Dear Ones is a personalized elder care service in ${serviceAreaLabel()}, supporting older adults living at home. We regularly visit your loved ones, monitor their wellbeing, help with everyday needs, coordinate medical care, and keep your family updated—so you always know they’re safe, supported, and never alone. We don’t replace family. We become the trusted helping hand nearby.`
+    ? `Dear Ones is a personalized elder care service in ${serviceAreasPhrase()}, supporting older adults living at home. We regularly visit your loved ones, monitor their wellbeing, help with everyday needs, coordinate medical care, and keep your family updated—so you always know they’re safe, supported, and never alone. We don’t replace family. We become the trusted helping hand nearby.`
     : "Dear Ones is a personalized support service for older adults living at home. We regularly visit your loved ones, monitor their wellbeing, help with everyday needs, coordinate medical care, and keep your family updated—so you always know they’re safe, supported, and never alone. We don’t replace family. We become the trusted helping hand nearby.",
   primaryCta: "Speak with a Care Coordinator",
   secondaryCta: "Explore Care Plans",

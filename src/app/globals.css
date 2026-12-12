@@ -145,6 +145,18 @@
   letter-spacing: 0.16em;
 }
 
+/* Second tier of the hero badge: every city, in sentence case so seven names
+   stay readable. Balanced so a wrap splits the list evenly, never leaving one
+   city alone on the last line. */
+.hero-badge-areas {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--gold-dark);
+  text-wrap: balance;
+}
+
 .text-balance {
   text-wrap: balance;
 }

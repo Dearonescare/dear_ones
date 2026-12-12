@@ -1,4 +1,5 @@
-import { CalendarCheck, Heart, Headset, ShieldCheck } from "lucide-react";
+import { Fragment } from "react";
+import { CalendarCheck, Heart, Headset, MapPin } from "lucide-react";
 import { hero } from "@/content/landing-page";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -80,13 +81,38 @@ export function HeroSection() {
           data-hero="copy"
           className="flex max-w-xl flex-col lg:max-w-[31rem]"
         >
-          {/* Eyebrow pill */}
+          {/* Eyebrow badge. Two tiers on purpose: a short label, then every city we serve.
+              A single pill could not hold seven cities on one line. */}
           <p
             data-hero="badge"
-            className="eyebrow eyebrow-pill inline-flex w-fit items-center gap-2 rounded-full border border-gold/35 bg-surface/70 px-3.5 py-1.5 shadow-[0_2px_10px_rgba(76,37,13,0.05)] backdrop-blur-[2px]"
+            className="hero-badge inline-flex w-fit items-start gap-3 rounded-2xl border border-gold/35 bg-surface/70 px-4 py-2.5 shadow-[0_2px_10px_rgba(76,37,13,0.05)] backdrop-blur-[2px]"
           >
-            <ShieldCheck aria-hidden="true" className="h-[1.15em] w-[1.15em]" />
-            {hero.eyebrow}
+            <span
+              aria-hidden="true"
+              className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-gold/12 text-gold-dark"
+            >
+              <MapPin className="h-3.5 w-3.5" />
+            </span>
+            <span className="flex flex-col gap-0.5">
+              <span className="eyebrow eyebrow-pill">{hero.eyebrow}</span>
+              {hero.eyebrowAreas.length > 0 && (
+                <span className="hero-badge-areas">
+                  {hero.eyebrowAreas.map((area, i) => (
+                    <Fragment key={area}>
+                      {i > 0 && (
+                        <>
+                          <span className="sr-only">,</span>
+                          <span aria-hidden="true" className="text-gold">
+                            {" · "}
+                          </span>
+                        </>
+                      )}
+                      <span className="whitespace-nowrap">{area}</span>
+                    </Fragment>
+                  ))}
+                </span>
+              )}
+            </span>
           </p>
 
           {/* Animated as one block, mirroring the photograph on the right, so
